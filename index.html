@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RYOXY AI BOT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:white;font-family:Arial}
+header{text-align:center;padding:25px;border-bottom:1px solid #333}
+.logo{font-size:30px;color:#ff2020;font-weight:bold;letter-spacing:3px}
+main{max-width:600px;margin:auto;padding:18px}
+.card{background:#151515;border:1px solid #383838;border-radius:15px;padding:20px;margin-bottom:18px}
+h2{color:#ff3030;font-size:19px}
+p{line-height:1.5}
+select{width:100%;padding:14px;background:#222;color:white;border:1px solid #ff3030;border-radius:9px;font-size:16px}
+.upload{display:block;text-align:center;padding:25px;border:2px dashed #ff3030;border-radius:12px;color:#ff5555;cursor:pointer}
+input{display:none}
+button{width:100%;padding:15px;background:#ed2020;color:white;border:0;border-radius:10px;font-size:16px;font-weight:bold;margin-top:15px}
+button:disabled{opacity:.5}
+#preview{display:none;width:100%;margin-top:15px;border-radius:10px}
+#result{line-height:1.6;color:#ddd;margin-top:15px}
+.small{font-size:12px;color:#999}
+footer{text-align:center;padding:20px;color:#777}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">RYOXY AI</div>
+<p>YOUR PERSONAL AI ASSISTANT</p>
+</header>
+
+<main>
+<div class="card">
+<h2>WELCOME TO RYOXY</h2>
+<p>Upload your Pocket Option chart screenshot for educational review.</p>
+</div>
+
+<div class="card">
+<h2>⏱ SELECT TIMEFRAME</h2>
+<select id="timeframe">
+<option value="5 seconds">5 Seconds</option>
+<option value="15 seconds">15 Seconds</option>
+<option value="30 seconds">30 Seconds</option>
+<option value="1 minute">1 Minute</option>
+<option value="5 minutes">5 Minutes</option>
+<option value="15 minutes">15 Minutes</option>
+</select>
+</div>
+
+<div class="card">
+<h2>📷 UPLOAD CHART PHOTO</h2>
+<label class="upload" for="photo">
+<strong>＋ SELECT CHART IMAGE</strong>
+<p class="small">Choose a screenshot from your device</p>
+</label>
+<input type="file" id="photo" accept="image/*">
+<img id="preview" alt="Chart preview">
+<button id="analyze" disabled>REVIEW MY CHART</button>
+<div id="result"></div>
+</div>
+
+<div class="card">
+<h2>CHART EDUCATION</h2>
+<p>• Candlestick patterns</p>
+<p>• Market trends</p>
+<p>• Support and resistance</p>
+<p>• Timeframe comparison</p>
+</div>
+
+<p class="small">
+This is an educational prototype. Real AI image analysis requires a secure AI backend. No trading signals or guaranteed profits are provided.
+</p>
+</main>
+<footer>RYOXY AI BOT © 2026</footer>
+
+<script>
+const photo=document.getElementById("photo");
+const preview=document.getElementById("preview");
+const analyze=document.getElementById("analyze");
+const result=document.getElementById("result");
+const timeframe=document.getElementById("timeframe");
+
+photo.addEventListener("change",()=>{
+const file=photo.files[0];
+if(!file)return;
+if(!file.type.startsWith("image/")){
+alert("Please select an image.");
+return;
+}
+const reader=new FileReader();
+reader.onload=e=>{
+preview.src=e.target.result;
+preview.style.display="block";
+analyze.disabled=false;
+result.textContent="Image uploaded successfully.";
+};
+reader.readAsDataURL(file);
+});
+
+analyze.addEventListener("click",()=>{
+result.innerHTML=
+"Chart image selected successfully.<br>"+
+"Selected timeframe: "+timeframe.value+
+"<br>Ready for educational chart review. "+
+"Real AI analysis is not connected yet.";
+});
+</script>
+</body>
+</html>
